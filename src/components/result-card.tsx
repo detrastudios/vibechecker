@@ -5,9 +5,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import type { Analysis } from '@/types';
-import { Bot, Smile, Frown, Copy, Upload } from 'lucide-react';
+import { Bot, Smile, Frown, Copy, Upload, Leaf, Dog } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from './ui/separator';
 
 interface ResultCardProps {
   analysis: Analysis;
@@ -56,6 +57,22 @@ export function ResultCard({ analysis, onNewUpload }: ResultCardProps) {
             <Progress value={analysis.stressPercentage} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-red-400 [&>div]:to-rose-500" />
           </div>
         </div>
+        {analysis.identification?.isPlantOrAnimal && (
+          <>
+            <Separator className="my-6" />
+            <div className="space-y-3">
+              <h3 className="font-headline text-lg flex items-center"><Leaf className="w-5 h-5 mr-2 text-primary" />Identifikasi</h3>
+              <div className="flex justify-between text-sm">
+                <span className="font-medium text-muted-foreground">Nama</span>
+                <span className="font-semibold">{analysis.identification.name}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="font-medium text-muted-foreground">Spesies</span>
+                <span className="font-semibold italic">{analysis.identification.species}</span>
+              </div>
+            </div>
+          </>
+        )}
       </CardContent>
       <CardFooter className="flex-col items-start gap-3 bg-secondary/50 p-6">
         <div className="w-full flex justify-between items-center">

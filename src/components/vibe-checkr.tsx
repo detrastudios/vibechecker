@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles, Trash2, Home } from 'lucide-react';
+import { Camera, Upload, History, Loader2, AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -82,10 +82,7 @@ export default function VibeCheckr() {
   const WelcomeView = () => (
     <Card className="w-full text-center shadow-md animate-in fade-in-0 duration-500">
       <CardHeader>
-        <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
-          <Sparkles className="w-8 h-8 text-primary" />
-        </div>
-        <CardTitle className="font-headline text-3xl mt-4">VibeCheckr</CardTitle>
+        <CardTitle className="font-headline text-2xl mt-4">Analisis Vibe Anda</CardTitle>
         <CardDescription className="text-md">
           Unggah foto manusia, hewan, atau tumbuhan apa pun dan biarkan AI kami menganalisis suasananya!
         </CardDescription>
@@ -128,7 +125,7 @@ export default function VibeCheckr() {
         )}
       </div>
 
-      {isClient && history.length > 0 && (
+      {isClient && history.length > 0 && !currentAnalysis && (
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
