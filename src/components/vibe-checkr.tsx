@@ -47,13 +47,13 @@ export default function VibeCheckr() {
         ...result,
       };
       setCurrentAnalysis(newAnalysis);
-      setHistory([newAnalysis, ...history.slice(0, 9)]); // Keep last 10
+      setHistory([newAnalysis, ...history.slice(0, 9)]); // Simpan 10 terakhir
     } catch (e) {
-      const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+      const errorMessage = e instanceof Error ? e.message : 'Terjadi kesalahan yang tidak diketahui.';
       setError(errorMessage);
       toast({
         variant: "destructive",
-        title: "Analysis Failed",
+        title: "Analisis Gagal",
         description: errorMessage,
       });
     } finally {
@@ -69,15 +69,15 @@ export default function VibeCheckr() {
         </div>
         <CardTitle className="font-headline text-3xl mt-4">VibeCheckr</CardTitle>
         <CardDescription className="text-md">
-          Upload a photo of any human, animal, or plant and let our AI analyze its vibe!
+          Unggah foto manusia, hewan, atau tumbuhan apa pun dan biarkan AI kami menganalisis suasananya!
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col sm:flex-row gap-4 p-6">
         <Button size="lg" className="w-full font-bold" onClick={() => fileInputRef.current?.click()}>
-          <Upload className="mr-2" /> Upload Photo
+          <Upload className="mr-2" /> Unggah Foto
         </Button>
         <Button size="lg" variant="secondary" className="w-full font-bold" onClick={() => setIsCameraOpen(true)}>
-          <Camera className="mr-2" /> Use Camera
+          <Camera className="mr-2" /> Gunakan Kamera
         </Button>
       </CardContent>
     </Card>
@@ -92,8 +92,8 @@ export default function VibeCheckr() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center gap-4 p-8 bg-card rounded-lg shadow-md">
             <Loader2 className="w-12 h-12 animate-spin text-primary" />
-            <p className="font-headline text-lg">Analyzing vibe...</p>
-            <p className="text-sm text-muted-foreground">This might take a moment.</p>
+            <p className="font-headline text-lg">Menganalisis vibe...</p>
+            <p className="text-sm text-muted-foreground">Ini mungkin akan memakan waktu sejenak.</p>
           </div>
         ) : currentAnalysis ? (
           <ResultCard analysis={currentAnalysis} />
@@ -104,7 +104,7 @@ export default function VibeCheckr() {
         {error && (
             <div className="flex flex-col items-center justify-center gap-2 p-4 bg-destructive/10 text-destructive border border-destructive/20 rounded-lg">
                 <AlertTriangle className="w-6 h-6" />
-                <p className="font-semibold">Oops! Something went wrong.</p>
+                <p className="font-semibold">Ups! Terjadi kesalahan.</p>
                 <p className="text-sm text-center">{error}</p>
             </div>
         )}
@@ -114,16 +114,16 @@ export default function VibeCheckr() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <History className="w-5 h-5 text-muted-foreground" />
-            <h2 className="font-headline text-xl font-semibold">Recent Vibes</h2>
+            <h2 className="font-headline text-xl font-semibold">Vibe Terkini</h2>
           </div>
           <Separator />
           <div className="space-y-4">
             {history.map((item) => (
                 <Card key={item.id} className="flex items-center gap-4 p-3 hover:bg-secondary/50 transition-colors cursor-pointer" onClick={() => setCurrentAnalysis(item)}>
-                    <Image src={item.photoDataUri} alt="History item" width={64} height={64} className="rounded-md object-cover w-16 h-16" data-ai-hint="analyzed person"/>
+                    <Image src={item.photoDataUri} alt="Item riwayat" width={64} height={64} className="rounded-md object-cover w-16 h-16" data-ai-hint="analyzed person"/>
                     <div className="flex-grow">
                         <p className="font-semibold text-sm">
-                            <span className="text-green-500">H: {item.happinessPercentage}%</span> / <span className="text-red-500">S: {item.stressPercentage}%</span>
+                            <span className="text-green-500">B: {item.happinessPercentage}%</span> / <span className="text-red-500">S: {item.stressPercentage}%</span>
                         </p>
                         <p className="text-xs text-muted-foreground">{new Date(item.timestamp).toLocaleString()}</p>
                     </div>

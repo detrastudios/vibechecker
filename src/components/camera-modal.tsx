@@ -22,7 +22,7 @@ export function CameraModal({ isOpen, onClose, onCapture }: CameraModalProps) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
       } catch (err) {
-        console.error("Error accessing camera:", err);
+        console.error("Error mengakses kamera:", err);
         onClose();
       }
     }
@@ -65,7 +65,7 @@ export function CameraModal({ isOpen, onClose, onCapture }: CameraModalProps) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="p-0 border-0 max-w-lg">
         <DialogHeader className="p-4 hidden">
-          <DialogTitle>Take Photo</DialogTitle>
+          <DialogTitle>Ambil Foto</DialogTitle>
         </DialogHeader>
         <div className="relative">
           <video ref={videoRef} className="w-full h-auto rounded-t-lg" playsInline />
@@ -74,7 +74,7 @@ export function CameraModal({ isOpen, onClose, onCapture }: CameraModalProps) {
         <DialogFooter className="bg-background rounded-b-lg p-4">
           <Button onClick={handleCapture} size="lg" className="w-full font-bold">
             <Zap className="mr-2" />
-            Capture Vibe
+            Tangkap Vibe
           </Button>
         </DialogFooter>
         <canvas ref={canvasRef} style={{ display: 'none' }} />

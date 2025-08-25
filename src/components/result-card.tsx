@@ -18,7 +18,7 @@ export function ResultCard({ analysis }: ResultCardProps) {
         <div className="relative w-full aspect-[4/3]">
           <Image
             src={analysis.photoDataUri}
-            alt="Analyzed photo"
+            alt="Foto yang dianalisis"
             fill
             className="object-cover"
             data-ai-hint="analyzed photo"
@@ -26,18 +26,18 @@ export function ResultCard({ analysis }: ResultCardProps) {
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <CardTitle className="font-headline text-2xl mb-4">Vibe Analysis</CardTitle>
+        <CardTitle className="font-headline text-2xl mb-4">Analisis Vibe</CardTitle>
         <div className="space-y-4">
           <div className="space-y-2">
             <div className="flex justify-between items-center text-sm font-medium">
-              <span className="flex items-center"><Smile className="w-4 h-4 mr-2 text-green-500" />Happiness</span>
+              <span className="flex items-center"><Smile className="w-4 h-4 mr-2 text-green-500" />Kebahagiaan</span>
               <Badge variant="secondary" className="font-bold">{analysis.happinessPercentage}%</Badge>
             </div>
             <Progress value={analysis.happinessPercentage} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-green-400 [&>div]:to-emerald-500" />
           </div>
           <div className="space-y-2">
             <div className="flex justify-between items-center text-sm font-medium">
-              <span className="flex items-center"><Frown className="w-4 h-4 mr-2 text-red-500" />Stress</span>
+              <span className="flex items-center"><Frown className="w-4 h-4 mr-2 text-red-500" />Stres</span>
               <Badge variant="secondary" className="font-bold">{analysis.stressPercentage}%</Badge>
             </div>
             <Progress value={analysis.stressPercentage} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-red-400 [&>div]:to-rose-500" />
@@ -47,7 +47,7 @@ export function ResultCard({ analysis }: ResultCardProps) {
       <CardFooter className="flex-col items-start gap-3 bg-secondary/50 p-6">
         <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
           <Bot className="w-5 h-5 text-primary" />
-          <h3 className="font-headline">AI Commentary</h3>
+          <h3 className="font-headline">Komentar AI</h3>
         </div>
         <div className="text-sm text-foreground/90 whitespace-pre-wrap font-body w-full">
           {analysis.aiComment}
