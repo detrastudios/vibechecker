@@ -5,15 +5,16 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import type { Analysis } from '@/types';
-import { Bot, Smile, Frown, Copy } from 'lucide-react';
+import { Bot, Smile, Frown, Copy, Upload } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
 
 interface ResultCardProps {
   analysis: Analysis;
+  onNewUpload: () => void;
 }
 
-export function ResultCard({ analysis }: ResultCardProps) {
+export function ResultCard({ analysis, onNewUpload }: ResultCardProps) {
   const { toast } = useToast();
 
   const handleCopy = () => {
@@ -70,6 +71,10 @@ export function ResultCard({ analysis }: ResultCardProps) {
         <div className="text-sm text-foreground/90 whitespace-pre-wrap font-body w-full">
           {analysis.aiComment}
         </div>
+        <Button onClick={onNewUpload} className="w-full mt-4 font-bold">
+            <Upload className="mr-2"/>
+            Analisis Vibe Baru
+        </Button>
       </CardFooter>
     </Card>
   );

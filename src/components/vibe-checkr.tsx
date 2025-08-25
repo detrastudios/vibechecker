@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles, Trash2 } from 'lucide-react';
+import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles, Trash2, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -68,11 +68,15 @@ export default function VibeCheckr() {
 
   const handleClearHistory = () => {
     setHistory([]);
-    // setCurrentAnalysis(null); // Optional: clear current view as well
     toast({
       title: "Riwayat Dihapus",
       description: "Semua riwayat analisis vibe telah dihapus.",
     });
+  };
+
+  const handleNewUpload = () => {
+    setCurrentAnalysis(null);
+    setError(null);
   };
 
   const WelcomeView = () => (
@@ -110,7 +114,7 @@ export default function VibeCheckr() {
             <p className="text-sm text-muted-foreground">Ini mungkin akan memakan waktu sejenak.</p>
           </div>
         ) : currentAnalysis ? (
-          <ResultCard analysis={currentAnalysis} />
+          <ResultCard analysis={currentAnalysis} onNewUpload={handleNewUpload} />
         ) : (
           <WelcomeView />
         )}
