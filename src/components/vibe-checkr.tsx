@@ -1,0 +1,137 @@
+"use client";
+
+import { useState, useRef } from 'react';
+import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
+import useLocalStorage from '@/hooks/use-local-storage';
+import { analyzeMoodAndGenerateComment } from '@/ai/flows/analyze-mood-and-generate-comment';
+import type { Analysis } from '@/types';
+import { CameraModal } from './camera-modal';
+import { ResultCard } from './result-card';
+import Image from 'next/image';
+
+export default function VibeCheckr() {
+  const [currentAnalysis, setCurrentAnalysis] = useState<Analysis | null>(null);
+  const [history, setHistory] = useLocalStorage<Analysis[]>('vibe-checkr-history', []);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const photoDataUri = e.target?.result as string;
+        handleAnalyze(photoDataUri);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleAnalyze = async (photoDataUri: string) => {
+    setIsLoading(true);
+    setCurrentAnalysis(null);
+    setError(null);
+    try {
+      const result = await analyzeMoodAndGenerateComment({ photoDataUri });
+      const newAnalysis: Analysis = {
+        id: new Date().toISOString(),
+        timestamp: Date.now(),
+        photoDataUri,
+        ...result,
+      };
+      setCurrentAnalysis(newAnalysis);
+      setHistory([newAnalysis, ...history.slice(0, 9)]); // Keep last 10
+    } catch (e) {
+      const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+      setError(errorMessage);
+      toast({
+        variant: "destructive",
+        title: "Analysis Failed",
+        description: errorMessage,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const WelcomeView = () => (
+    <Card className="w-full text-center shadow-md animate-in fade-in-0 duration-500">
+      <CardHeader>
+        <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
+          <Sparkles className="w-8 h-8 text-primary" />
+        </div>
+        <CardTitle className="font-headline text-3xl mt-4">VibeCheckr</CardTitle>
+        <CardDescription className="text-md">
+          Upload a photo of any human, animal, or plant and let our AI analyze its vibe!
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col sm:flex-row gap-4 p-6">
+        <Button size="lg" className="w-full font-bold" onClick={() => fileInputRef.current?.click()}>
+          <Upload className="mr-2" /> Upload Photo
+        </Button>
+        <Button size="lg" variant="secondary" className="w-full font-bold" onClick={() => setIsCameraOpen(true)}>
+          <Camera className="mr-2" /> Use Camera
+        </Button>
+      </CardContent>
+    </Card>
+  );
+
+  return (
+    <div className="w-full max-w-md space-y-8">
+      <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
+      <CameraModal isOpen={isCameraOpen} onClose={() => setIsCameraOpen(false)} onCapture={handleAnalyze} />
+
+      <div className="space-y-4">
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center gap-4 p-8 bg-card rounded-lg shadow-md">
+            <Loader2 className="w-12 h-12 animate-spin text-primary" />
+            <p className="font-headline text-lg">Analyzing vibe...</p>
+            <p className="text-sm text-muted-foreground">This might take a moment.</p>
+          </div>
+        ) : currentAnalysis ? (
+          <ResultCard analysis={currentAnalysis} />
+        ) : (
+          <WelcomeView />
+        )}
+        
+        {error && (
+            <div className="flex flex-col items-center justify-center gap-2 p-4 bg-destructive/10 text-destructive border border-destructive/20 rounded-lg">
+                <AlertTriangle className="w-6 h-6" />
+                <p className="font-semibold">Oops! Something went wrong.</p>
+                <p className="text-sm text-center">{error}</p>
+            </div>
+        )}
+      </div>
+
+      {history.length > 0 && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <History className="w-5 h-5 text-muted-foreground" />
+            <h2 className="font-headline text-xl font-semibold">Recent Vibes</h2>
+          </div>
+          <Separator />
+          <div className="space-y-4">
+            {history.map((item) => (
+                <Card key={item.id} className="flex items-center gap-4 p-3 hover:bg-secondary/50 transition-colors cursor-pointer" onClick={() => setCurrentAnalysis(item)}>
+                    <Image src={item.photoDataUri} alt="History item" width={64} height={64} className="rounded-md object-cover w-16 h-16" data-ai-hint="analyzed person"/>
+                    <div className="flex-grow">
+                        <p className="font-semibold text-sm">
+                            <span className="text-green-500">H: {item.happinessPercentage}%</span> / <span className="text-red-500">S: {item.stressPercentage}%</span>
+                        </p>
+                        <p className="text-xs text-muted-foreground">{new Date(item.timestamp).toLocaleString()}</p>
+                    </div>
+                </Card>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

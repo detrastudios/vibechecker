@@ -1,0 +1,58 @@
+"use client";
+
+import Image from 'next/image';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
+import type { Analysis } from '@/types';
+import { Bot, Smile, Frown } from 'lucide-react';
+
+interface ResultCardProps {
+  analysis: Analysis;
+}
+
+export function ResultCard({ analysis }: ResultCardProps) {
+  return (
+    <Card className="w-full overflow-hidden shadow-lg animate-in fade-in-50 duration-500">
+      <CardHeader className="p-0">
+        <div className="relative w-full aspect-[4/3]">
+          <Image
+            src={analysis.photoDataUri}
+            alt="Analyzed photo"
+            fill
+            className="object-cover"
+            data-ai-hint="analyzed photo"
+          />
+        </div>
+      </CardHeader>
+      <CardContent className="p-6">
+        <CardTitle className="font-headline text-2xl mb-4">Vibe Analysis</CardTitle>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <div className="flex justify-between items-center text-sm font-medium">
+              <span className="flex items-center"><Smile className="w-4 h-4 mr-2 text-green-500" />Happiness</span>
+              <Badge variant="secondary" className="font-bold">{analysis.happinessPercentage}%</Badge>
+            </div>
+            <Progress value={analysis.happinessPercentage} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-green-400 [&>div]:to-emerald-500" />
+          </div>
+          <div className="space-y-2">
+            <div className="flex justify-between items-center text-sm font-medium">
+              <span className="flex items-center"><Frown className="w-4 h-4 mr-2 text-red-500" />Stress</span>
+              <Badge variant="secondary" className="font-bold">{analysis.stressPercentage}%</Badge>
+            </div>
+            <Progress value={analysis.stressPercentage} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-red-400 [&>div]:to-rose-500" />
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter className="flex-col items-start gap-3 bg-secondary/50 p-6">
+        <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+          <Bot className="w-5 h-5 text-primary" />
+          <h3 className="font-headline">AI Commentary</h3>
+        </div>
+        <div className="text-sm text-foreground/90 whitespace-pre-wrap font-body w-full">
+          {analysis.aiComment}
+        </div>
+      </CardFooter>
+    </Card>
+  );
+}
