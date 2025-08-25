@@ -5,13 +5,25 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import type { Analysis } from '@/types';
-import { Bot, Smile, Frown } from 'lucide-react';
+import { Bot, Smile, Frown, Copy } from 'lucide-react';
+import { Button } from './ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 interface ResultCardProps {
   analysis: Analysis;
 }
 
 export function ResultCard({ analysis }: ResultCardProps) {
+  const { toast } = useToast();
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(analysis.aiComment);
+    toast({
+      title: "Berhasil!",
+      description: "Komentar AI telah disalin ke clipboard.",
+    });
+  };
+
   return (
     <Card className="w-full overflow-hidden shadow-lg animate-in fade-in-50 duration-500">
       <CardHeader className="p-0">
@@ -45,9 +57,15 @@ export function ResultCard({ analysis }: ResultCardProps) {
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start gap-3 bg-secondary/50 p-6">
-        <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-          <Bot className="w-5 h-5 text-primary" />
-          <h3 className="font-headline">Komentar AI</h3>
+        <div className="w-full flex justify-between items-center">
+          <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+            <Bot className="w-5 h-5 text-primary" />
+            <h3 className="font-headline">Komentar AI</h3>
+          </div>
+          <Button variant="ghost" size="icon" onClick={handleCopy} className="h-8 w-8">
+            <Copy className="w-4 h-4" />
+            <span className="sr-only">Salin Komentar</span>
+          </Button>
         </div>
         <div className="text-sm text-foreground/90 whitespace-pre-wrap font-body w-full">
           {analysis.aiComment}

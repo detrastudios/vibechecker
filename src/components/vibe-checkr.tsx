@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles } from 'lucide-react';
+import { Camera, Upload, History, Loader2, AlertTriangle, Sparkles, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -66,6 +66,15 @@ export default function VibeCheckr() {
     }
   };
 
+  const handleClearHistory = () => {
+    setHistory([]);
+    // setCurrentAnalysis(null); // Optional: clear current view as well
+    toast({
+      title: "Riwayat Dihapus",
+      description: "Semua riwayat analisis vibe telah dihapus.",
+    });
+  };
+
   const WelcomeView = () => (
     <Card className="w-full text-center shadow-md animate-in fade-in-0 duration-500">
       <CardHeader>
@@ -117,9 +126,15 @@ export default function VibeCheckr() {
 
       {isClient && history.length > 0 && (
         <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <History className="w-5 h-5 text-muted-foreground" />
-            <h2 className="font-headline text-xl font-semibold">Vibe Terkini</h2>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <History className="w-5 h-5 text-muted-foreground" />
+              <h2 className="font-headline text-xl font-semibold">Vibe Terkini</h2>
+            </div>
+            <Button variant="ghost" size="sm" onClick={handleClearHistory}>
+              <Trash2 className="w-4 h-4 mr-2"/>
+              Hapus Riwayat
+            </Button>
           </div>
           <Separator />
           <div className="space-y-4">
