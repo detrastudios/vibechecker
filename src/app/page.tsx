@@ -7,7 +7,7 @@ export default function Home() {
       <div className="flex items-center gap-2 mb-8">
         <Sparkles className="w-8 h-8 text-primary" />
         <h1 className="font-headline text-4xl font-bold text-center">
-          VibeCheckr
+          VibeChecker
         </h1>
       </div>
       <VibeCheckr />

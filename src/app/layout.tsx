@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'VibeCheckr',
+  title: 'VibeChecker',
   description: 'Analisis suasana hati makhluk hidup apa pun dari sebuah foto!',
   manifest: '/manifest.json',
 };
