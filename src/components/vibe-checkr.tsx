@@ -55,7 +55,7 @@ export default function VibeCheckr() {
       setHistory([newAnalysis, ...history.slice(0, 9)]); // Simpan 10 terakhir
     } catch (e) {
       console.error(e);
-      const friendlyError = "Analisis gagal. Ini bisa terjadi jika kunci API (GEMINI_API_KEY) belum diatur di server. Silakan periksa konfigurasi hosting Anda.";
+      const friendlyError = "Gagal menganalisis gambar. Ini bisa terjadi karena gambar tidak dapat diproses atau terjadi masalah pada server. Silakan coba lagi dengan gambar yang berbeda.";
       setError(friendlyError);
       toast({
         variant: "destructive",
