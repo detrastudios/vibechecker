@@ -55,11 +55,11 @@ export default function VibeCheckr() {
       setHistory([newAnalysis, ...history.slice(0, 9)]); // Simpan 10 terakhir
     } catch (e) {
       const errorMessage = e instanceof Error ? e.message : 'Terjadi kesalahan yang tidak diketahui.';
-      setError(errorMessage);
+      setError('An error occurred in the Server Components render. The specific message is omitted in production builds to avoid leaking sensitive details.');
       toast({
         variant: "destructive",
         title: "Analisis Gagal",
-        description: errorMessage,
+        description: 'An error occurred in the Server Components render. The specific message is omitted in production builds to avoid leaking sensitive details.',
       });
     } finally {
       setIsLoading(false);
