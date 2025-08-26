@@ -54,12 +54,13 @@ export default function VibeCheckr() {
       setCurrentAnalysis(newAnalysis);
       setHistory([newAnalysis, ...history.slice(0, 9)]); // Simpan 10 terakhir
     } catch (e) {
-      const errorMessage = e instanceof Error ? e.message : 'Terjadi kesalahan yang tidak diketahui.';
-      setError('An error occurred in the Server Components render. The specific message is omitted in production builds to avoid leaking sensitive details.');
+      console.error(e);
+      const friendlyError = "Analisis gagal. Ini bisa terjadi jika kunci API (GEMINI_API_KEY) belum diatur di server. Silakan periksa konfigurasi hosting Anda.";
+      setError(friendlyError);
       toast({
         variant: "destructive",
         title: "Analisis Gagal",
-        description: 'An error occurred in the Server Components render. The specific message is omitted in production builds to avoid leaking sensitive details.',
+        description: "Terjadi kesalahan saat memproses gambar Anda. Silakan coba lagi nanti.",
       });
     } finally {
       setIsLoading(false);
